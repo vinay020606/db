@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Data Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="location-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Location Data Viewer</h1>
+            <p>View all stored location coordinates and addresses</p>
+            <nav>
+                <a href="/" class="nav-link">📝 Data Collection Form</a>
+                <a href="/location-viewer" class="nav-link active">📍 Location Viewer</a>
+            </nav>
+        </header>
+
+        <div class="controls">
+            <button id="loadLocationDataBtn" class="load-btn">🔄 Refresh Data</button>
+            <button id="showMapBtn" class="map-btn">🗺️ Map View</button>
+            <button id="showTableBtn" class="table-btn">📊 Table View</button>
+            <button id="showListBtn" class="list-btn">📋 List View</button>
+        </div>
+
+        <div id="locationStats" class="stats-container" style="display: none;">
+            <div class="stat-item">
+                <span class="stat-number" id="totalLocations">0</span>
+                <span class="stat-label">Total Records</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="locationsWithAddress">0</span>
+                <span class="stat-label">With Location</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="locationsWithoutAddress">0</span>
+                <span class="stat-label">Without Location</span>
+            </div>
+        </div>
+
+        <div id="mapContainer" class="map-container" style="display: none;">
+            <div id="map" style="height: 500px; width: 100%;"></div>
+            <div class="map-controls">
+                <button id="centerMapBtn" class="control-btn">🎯 Center Map</button>
+                <button id="fitBoundsBtn" class="control-btn">📐 Fit All Locations</button>
+                <button id="clearRouteBtn" class="control-btn">🧹 Clear Route</button>
+            </div>
+        </div>
+
+        <div id="locationTable" class="table-container" style="display: none;">
+            <table class="location-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Latitude</th>
+                        <th>Longitude</th>
+                        <th>Address</th>
+                        <th>Created</th>
+                        <th>Files</th>
+                    </tr>
+                </thead>
+                <tbody id="locationTableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div id="locationList" class="location-list">
+            <!-- Location data will be loaded here -->
+        </div>
+
+        <div id="directionsPanel" class="directions-panel" style="display:none; margin-top: 16px;"></div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="location-script.js"></script>
+    <!-- Google Maps API with Places and Directions libraries -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBxifuCr_zVq4F8-9-9frSrQFEooYOiEz8&libraries=places,directions&callback=initMap" async defer></script>
+</body>
+</html>

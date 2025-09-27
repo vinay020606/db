@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Collection Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data Collection Form</h1>
+            <p>Upload images/videos, capture location, and add descriptions</p>
+            <nav>
+                <a href="/" class="nav-link active">📝 Data Collection Form</a>
+                <a href="/location-viewer" class="nav-link">📍 Location Viewer</a>
+            </nav>
+        </header>
+
+        <form id="dataForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description *</label>
+                <textarea id="description" name="description" rows="4" required placeholder="Describe your submission..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="files">Upload Images/Videos</label>
+                <input type="file" id="files" name="files" multiple accept="image/*,video/*">
+                <small>You can select multiple files. Supported formats: Images (JPEG, PNG, GIF) and Videos (MP4, AVI, MOV, etc.)</small>
+            </div>
+
+            <div class="form-group">
+                <label>Location</label>
+                <div class="location-container">
+                    <div class="location-input-group">
+                        <input type="text" id="addressInput" placeholder="Search for a location or address..." class="address-input">
+                        <button type="button" id="getLocationBtn" class="location-btn">📍 Use Current GPS</button>
+                    </div>
+                    <div id="locationStatus" class="location-status"></div>
+                    <div id="locationInfo" class="location-info" style="display: none;">
+                        <p><strong>Latitude:</strong> <span id="latitudeDisplay"></span></p>
+                        <p><strong>Longitude:</strong> <span id="longitudeDisplay"></span></p>
+                        <p><strong>Address:</strong> <span id="addressDisplay"></span></p>
+                    </div>
+                </div>
+                <small>Search for an address using Google Places or use GPS for current location. Requires location permission for GPS.</small>
+                <input type="hidden" id="latitude" name="latitude">
+                <input type="hidden" id="longitude" name="longitude">
+                <input type="hidden" id="address" name="address">
+            </div>
+
+            <div class="form-group">
+                <button type="submit" id="submitBtn" class="submit-btn">Save Data</button>
+                <button type="button" id="testGpsBtn" class="test-btn">🧪 Test GPS Data</button>
+            </div>
+        </form>
+
+        <div id="message" class="message"></div>
+
+        <div class="data-display">
+            <button id="loadDataBtn" class="load-btn">Load All Data</button>
+            <div id="dataList" class="data-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- Google Maps API with Places library for address autocomplete -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places&callback=initGoogleMaps" async defer></script>
+    </body>
+    </html>
